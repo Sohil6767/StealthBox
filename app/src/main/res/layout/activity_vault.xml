@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:background="#121212">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="System Sync Container"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ready. No virtual APK loaded yet."
+        android:textColor="#BBBBBB"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btnSelectApk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Select &amp; Stage APK (Instagram)"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnLaunchTarget"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Launch Target App"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Note: Add your BlackBox / VirtualApp AAR/module dependency in app/build.gradle and hook VirtualEngineHelper.java to execute the staged APK in an isolated sandbox."
+        android:textColor="#888888"
+        android:textSize="12sp"
+        android:layout_marginTop="24dp" />
+
+</LinearLayout>
