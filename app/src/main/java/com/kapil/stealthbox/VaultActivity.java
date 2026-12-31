@@ -104,8 +104,7 @@ public class VaultActivity extends AppCompatActivity {
         } else {
             sb.append("No staged APK yet");
         }
-        sb.append("
-Target (Instagram): ").append(installed ? "Installed" : "Hidden / Not installed");
+        sb.append("\nTarget (Instagram): ").append(installed ? "Installed" : "Hidden / Not installed");
         tvStatus.setText(sb.toString());
     }
 
