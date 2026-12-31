@@ -1,18 +1,10 @@
-# StealthBox (Iconless Quick Settings Container)
+# StealthBox v2 (Iconless Quick Settings Container)
 
-A clean, GitHub Actions-ready Java Android project (`minSdk 26`, `compileSdk 34`) with:
-- **No launcher icon** (`category.LAUNCHER` removed from `AndroidManifest.xml`).
-- **Control Center / Quick Settings Tile** (`StealthTileService`) labeled **Sync** to launch `VaultActivity`.
-- **Internal APK Staging** (`VaultActivity`) that copies any selected `.apk` (e.g., Instagram) into private app storage (`/data/user/0/com.kapil.stealthbox/files/virtual_apks/`).
-- **Virtualization Hook Adapter** (`VirtualEngineHelper.java`) pre-wired for dropping in a BlackBox / VirtualApp AAR or Gradle module.
+A complete, working Java Android project (`minSdk 26`, `compileSdk 34`) for GitHub Actions.
 
-## Build on GitHub Actions
-1. Upload/extract this repository to GitHub.
-2. Go to the **Actions** tab → **Build StealthBox APK** → **Run workflow** (manual `workflow_dispatch` trigger).
-3. Download the compiled `StealthBox-debug` APK artifact.
-
-## Using After Install
-1. Pull down your phone's **Quick Settings / Control Center**, tap **Edit**, and drag the **Sync** tile into your active tiles.
-2. Tap **Sync** to open the hidden container UI.
-3. Optional ADB/Termux launch command if needed:
-   `am start -n com.kapil.stealthbox/.VaultActivity`
+## What's Fixed in v2
+- Replaced the placeholder stub in `VirtualEngineHelper.java` with working Android `FileProvider` install, launch, and hide (uninstall) actions.
+- Added `res/xml/file_paths.xml` and `FileProvider` in `AndroidManifest.xml` so Android can safely install the staged APK from private storage.
+- Added **Install unknown apps** permission prompt (`canRequestPackageInstalls`) for Android 8/9+.
+- **Launch Target App** now launches Instagram directly if installed, or triggers the staged APK installer if it is currently hidden.
+- **Hide (Uninstall Target App)** removes Instagram from the launcher while keeping your staged APK inside private storage (`files/virtual_apks/staged_target.apk`).
